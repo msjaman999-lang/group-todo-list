@@ -1,0 +1,82 @@
+# Add a new task
+def add_task(tasks, task):
+    task = task.strip()
+
+    if not task:
+        return False
+
+    # Check for duplicate task (case-insensitive)
+    if any(t.lower() == task.lower() for t in tasks):
+        return False
+
+    tasks.append(task)
+    return True
+
+
+# Remove a task
+def remove_task(tasks, task_number):
+    if not isinstance(task_number, int):
+        return None
+
+    if 1 <= task_number <= len(tasks):
+        return tasks.pop(task_number - 1)
+
+    return None
+
+
+# Edit an existing task
+def edit_task(tasks, task_number, new_task):
+    if not isinstance(task_number, int):
+        return False
+
+    new_task = new_task.strip()
+    if not new_task:
+        return False
+
+    if 1 <= task_number <= len(tasks):
+        tasks[task_number - 1] = new_task
+        return True
+
+    return False
+
+
+# Mark a task as completed
+def mark_completed(tasks, task_number):
+    if not isinstance(task_number, int):
+        return False
+
+    if 1 <= task_number <= len(tasks):
+        task = tasks[task_number - 1]
+        if not task.startswith("[Done] "):
+            tasks[task_number - 1] = "[Done] " + task
+        return True
+
+    return False
+
+
+# Search tasks by keyword
+def search_tasks(tasks, keyword):
+    keyword = keyword.strip().lower()
+    if not keyword:
+        return []
+
+    return [t for t in tasks if keyword in t.lower()]
+
+
+# Clear all tasks
+def clear_tasks(tasks):
+    tasks.clear()
+    return True
+
+
+# Display all tasks
+def display_tasks(tasks):
+    if not tasks:
+        return "No tasks."
+
+    result = ["Tasks:"]
+
+    for i, task in enumerate(tasks, start=1):
+        result.append("{}. {}".format(i, task))
+
+    return "\n".join(result)
